@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>儲蓄及基金回報計算器</title>
+    <meta
+      name="description"
+      content="輸入每月儲蓄金額，即時計算儲蓄工具及基金組合 1 至 30 年累積回報。"
+    />
+    <link rel="icon" type="image/png" href="assets/aquarise-logo.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#page-title" aria-label="返回頁頂">
+        <img class="brand-logo" src="assets/aquarise-logo.png" alt="" />
+        <span>
+          <strong>AquaRise</strong>
+          <small>回報計算器</small>
+        </span>
+      </a>
+      <nav class="top-nav" aria-label="頁面導覽">
+        <a href="#savings-title">儲蓄工具</a>
+        <a href="#funds-title">基金組合</a>
+        <a href="#assumptions-title">計算假設</a>
+      </nav>
+    </header>
+
+    <main class="page-shell">
+      <section class="hero-band" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <div class="hero-logo-strip" aria-label="AquaRise">
+            <img src="assets/aquarise-logo.png" alt="AquaRise" />
+          </div>
+          <p class="eyebrow">回報估算工具</p>
+          <h1 id="page-title">儲蓄及基金組合累積回報計算器</h1>
+          <p>
+            輸入每月儲蓄金額，即時比較銀行儲蓄、派息計劃、儲蓄計劃及不同基金組合的 30 年累積回報。
+          </p>
+          <div class="hero-stat-row" aria-label="工具資料">
+            <span>
+              <strong>30</strong>
+              年期
+            </span>
+            <span>
+              <strong>10</strong>
+              回報假設
+            </span>
+            <span>
+              <strong>即時</strong>
+              更新
+            </span>
+          </div>
+        </div>
+
+        <form class="calculator-panel" id="calculator-form" novalidate>
+          <p class="panel-kicker">開始計算</p>
+          <label class="amount-label" for="monthly-amount">每月儲蓄金額</label>
+          <div class="amount-input-wrap">
+            <span aria-hidden="true">$</span>
+            <input
+              id="monthly-amount"
+              name="monthly-amount"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              step="100"
+              value="3000"
+              aria-describedby="amount-error"
+            />
+          </div>
+          <p class="form-error" id="amount-error" role="alert"></p>
+
+          <div class="quick-actions" aria-label="常用每月金額">
+            <button type="button" class="ghost-button" data-amount="3000">$3,000</button>
+            <button type="button" class="ghost-button" data-amount="6000">$6,000</button>
+            <button type="button" class="ghost-button" data-amount="10000">$10,000</button>
+          </div>
+          <p class="panel-note">預設回報率跟參考表一致，可在進階設定修改。</p>
+        </form>
+      </section>
+
+      <section class="summary-grid" aria-label="30 年摘要">
+        <article class="summary-card">
+          <span>30 年總本金</span>
+          <strong id="summary-principal">$1,080,000</strong>
+        </article>
+        <article class="summary-card">
+          <span>最高預計回報</span>
+          <strong id="summary-best">$3,638,629</strong>
+        </article>
+        <article class="summary-card">
+          <span>最高回報差額</span>
+          <strong id="summary-gap">$2,558,629</strong>
+        </article>
+      </section>
+
+      <details class="advanced-panel">
+        <summary>
+          <span>進階設定</span>
+          <strong>修改假設回報率</strong>
+          <small>預設跟圖片表格一致</small>
+        </summary>
+        <div class="rate-editor" id="rate-editor"></div>
+        <button type="button" class="reset-button" id="reset-rates">重設為圖片預設值</button>
+      </details>
+
+      <section class="results-section" aria-labelledby="savings-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Savings tools</p>
+            <h2 id="savings-title">市面上各類儲蓄工具回報</h2>
+            <p>比較銀行活期、定期、通脹參考、派息計劃及儲蓄計劃的長線累積效果。</p>
+          </div>
+          <span class="section-pill">30 年表</span>
+        </div>
+        <div class="table-shell">
+          <table id="savings-table" data-caption="儲蓄工具 1 至 30 年累積回報">
+            <caption>
+              儲蓄工具 1 至 30 年累積回報
+            </caption>
+          </table>
+        </div>
+      </section>
+
+      <section class="results-section" aria-labelledby="funds-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Fund portfolios</p>
+            <h2 id="funds-title">投資各類型基金組合的累積回報</h2>
+            <p>用同一每月供款比較保證基金、債券基金、混合資產、股票基金及特選基金組合。</p>
+          </div>
+          <span class="section-pill">基金組合</span>
+        </div>
+        <div class="table-shell">
+          <table id="funds-table" data-caption="基金組合 1 至 30 年累積回報">
+            <caption>
+              基金組合 1 至 30 年累積回報
+            </caption>
+          </table>
+        </div>
+      </section>
+
+      <section class="formula-note" aria-labelledby="assumptions-title">
+        <div>
+          <p class="eyebrow">Assumptions</p>
+          <h2 id="assumptions-title">計算假設</h2>
+        </div>
+        <div class="assumption-grid">
+          <p>
+            每年投入金額為每月儲蓄金額乘以 12。第 n 年回報以年投入金額按年回報率滾存計算；顯示金額以每月 $3,000
+            基準四捨五入後，再按輸入金額等比例換算至整數港元。
+          </p>
+          <p>
+            本工具只作教育及估算用途，回報率為示例假設，並非投資建議或任何產品推介。
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script src="calculator.js"></script>
+  </body>
+</html>
