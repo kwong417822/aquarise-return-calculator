@@ -5,8 +5,8 @@ const savingsTools = [
   { id: "bank-current", label: "銀行活期", rate: 0.01 },
   { id: "bank-fixed", label: "銀行定期", rate: 1.9 },
   { id: "inflation", label: "現時通脹率", rate: 3.8, highlight: true },
-  { id: "dividend-plan", label: "派息計劃", rate: 5 },
-  { id: "savings-plan", label: "儲蓄計劃", rate: 6.5, best: true }
+  { id: "dividend-plan", label: "派息計劃", rate: 5, compoundMonthly: true },
+  { id: "savings-plan", label: "儲蓄計劃", rate: 6.5, best: true, compoundMonthly: true }
 ];
 
 const fundPortfolios = [
@@ -75,6 +75,13 @@ function calculateRows(monthlyAmount, products) {
     const values = {};
 
     products.forEach((product) => {
+      if (product.compoundMonthly) {
+        values[product.id] = Math.round(
+          AquaRiseReturnMath.calculateMonthlyCompoundValue(monthlyAmount, product.rate, year)
+        );
+        return;
+      }
+
       const annualRate = product.rate / 100;
       let total = 0;
 
@@ -91,7 +98,10 @@ function calculateRows(monthlyAmount, products) {
 
 function renderTable(table, products, rows) {
   const headerCells = products
-    .map((product) => `<th scope="col">${product.label}<br />${product.rate.toFixed(2)}%</th>`)
+    .map((product) => {
+      const method = product.compoundMonthly ? "<br /><small>每月複利</small>" : "";
+      return `<th scope="col">${product.label}<br />${product.rate.toFixed(2)}%${method}</th>`;
+    })
     .join("");
 
   const bodyRows = rows
