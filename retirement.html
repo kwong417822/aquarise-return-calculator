@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>退休計算機 | AquaRise</title>
+    <meta
+      name="description"
+      content="按每月儲蓄、首次派息年份、年派息率及供款年期，計算多輪派息與退休收入。"
+    />
+    <link rel="icon" type="image/png" href="assets/aquarise-logo.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="retirement.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="返回儲蓄回報計算機">
+        <img class="brand-logo" src="assets/aquarise-logo.png" alt="" />
+        <span>
+          <strong>AquaRise</strong>
+          <small>退休計算機</small>
+        </span>
+      </a>
+      <nav class="top-nav" aria-label="頁面導覽">
+        <a href="index.html">儲蓄回報</a>
+        <a href="retirement.html" aria-current="page">退休計算機</a>
+        <a href="#rounds-title">輪次明細</a>
+        <a href="#retirement-assumptions">計算假設</a>
+      </nav>
+    </header>
+
+    <main class="page-shell retirement-shell">
+      <section class="retirement-hero" aria-labelledby="page-title">
+        <div class="retirement-intro">
+          <p class="eyebrow">Retirement income ladder</p>
+          <h1 id="page-title">退休派息輪次計算機</h1>
+          <p>
+            把每月供款及儲蓄期間收到的派息逐輪累積，計算停止供款後每年及每月可領取的退休派息。
+          </p>
+          <div class="retirement-flow" aria-label="計算流程">
+            <span>每月儲蓄</span>
+            <span>建立首輪本金</span>
+            <span>派息再投入</span>
+            <span>合併退休收入</span>
+          </div>
+        </div>
+
+        <form class="retirement-form" id="retirement-form" novalidate>
+          <div class="retirement-form-heading">
+            <p class="panel-kicker">計劃設定</p>
+            <button type="button" class="reset-button" id="reset-retirement">重設範例</button>
+          </div>
+
+          <div class="retirement-mode-switch" role="tablist" aria-label="計算模式">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-retirement-mode="forward"
+            >
+              由儲蓄計派息
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-retirement-mode="reverse"
+            >
+              由目標派息反算
+            </button>
+          </div>
+
+          <div class="retirement-form-grid" data-retirement-panel="forward">
+            <label>
+              <span>每月儲蓄金額</span>
+              <span class="retirement-input-wrap">
+                <b aria-hidden="true">$</b>
+                <input
+                  id="retirement-monthly-savings"
+                  type="number"
+                  inputmode="decimal"
+                  min="0"
+                  step="100"
+                  value="5000"
+                />
+              </span>
+            </label>
+
+            <label>
+              <span>第幾年開始派息</span>
+              <span class="retirement-input-wrap retirement-input-suffix">
+                <input
+                  id="retirement-first-payout-year"
+                  type="number"
+                  inputmode="numeric"
+                  min="2"
+                  max="31"
+                  step="1"
+                  value="6"
+                />
+                <b>年</b>
+              </span>
+            </label>
+
+            <label>
+              <span>每年派息率</span>
+              <span class="retirement-input-wrap retirement-input-suffix">
+                <input
+                  id="retirement-payout-rate"
+                  type="number"
+                  inputmode="decimal"
+                  min="0"
+                  max="100"
+                  step="0.01"
+                  value="7"
+                />
+                <b>%</b>
+              </span>
+            </label>
+
+            <label>
+              <span>每月供款年期</span>
+              <span class="retirement-input-wrap retirement-input-suffix">
+                <input
+                  id="retirement-contribution-years"
+                  type="number"
+                  inputmode="numeric"
+                  min="5"
+                  max="60"
+                  step="5"
+                  value="10"
+                />
+                <b>年</b>
+              </span>
+            </label>
+          </div>
+
+          <div class="retirement-form-grid" data-retirement-panel="reverse" hidden>
+            <label>
+              <span>目標每月派息</span>
+              <span class="retirement-input-wrap">
+                <b aria-hidden="true">$</b>
+                <input
+                  id="retirement-target-monthly-payout"
+                  type="number"
+                  inputmode="decimal"
+                  min="0"
+                  step="100"
+                  value="4112.5"
+                />
+              </span>
+            </label>
+
+            <label>
+              <span>每月供款年期</span>
+              <span class="retirement-input-wrap retirement-input-suffix">
+                <input
+                  id="retirement-reverse-contribution-years"
+                  type="number"
+                  inputmode="numeric"
+                  min="5"
+                  max="60"
+                  step="5"
+                  value="10"
+                />
+                <b>年</b>
+              </span>
+            </label>
+
+            <label>
+              <span>每年派息率</span>
+              <span class="retirement-input-wrap retirement-input-suffix">
+                <input
+                  id="retirement-reverse-payout-rate"
+                  type="number"
+                  inputmode="decimal"
+                  min="0"
+                  max="100"
+                  step="0.01"
+                  value="7"
+                />
+                <b>%</b>
+              </span>
+            </label>
+
+            <label>
+              <span>每輪儲蓄年期</span>
+              <span class="retirement-input-wrap retirement-input-suffix">
+                <input
+                  id="retirement-cycle-years"
+                  type="number"
+                  inputmode="numeric"
+                  min="1"
+                  max="30"
+                  step="1"
+                  value="5"
+                />
+                <b>年</b>
+              </span>
+            </label>
+          </div>
+
+          <p class="retirement-cycle-note" id="retirement-cycle-note"></p>
+          <p class="form-error" id="retirement-error" role="alert"></p>
+        </form>
+      </section>
+
+      <section class="retirement-results" id="retirement-results" aria-live="polite">
+        <div class="retirement-required-result" id="retirement-required-result" hidden>
+          <div>
+            <p>現時每月最少需要儲蓄</p>
+            <strong id="required-monthly-savings">$5,000.00</strong>
+          </div>
+          <span id="reverse-target-label">
+            以完整輪次反算並向上取至仙位，確保預計派息不低於目標。
+          </span>
+        </div>
+
+        <div class="retirement-primary-result">
+          <div>
+            <p id="annual-payout-label">停止供款後每年總派息</p>
+            <strong id="annual-retirement-payout">$49,350.00</strong>
+            <span id="retirement-start-label">第 11 年開始</span>
+          </div>
+          <div>
+            <p id="monthly-payout-label">每月平均派息</p>
+            <strong id="monthly-retirement-payout">$4,112.50</strong>
+            <span>每年派息除以 12</span>
+          </div>
+        </div>
+
+        <div class="retirement-summary-grid">
+          <article>
+            <span>個人總供款</span>
+            <strong id="total-personal-contributions">$600,000.00</strong>
+          </article>
+          <article>
+            <span>派息再投入</span>
+            <strong id="total-reinvested-payouts">$105,000.00</strong>
+          </article>
+          <article>
+            <span>各輪總本金</span>
+            <strong id="total-retirement-capital">$705,000.00</strong>
+          </article>
+          <article>
+            <span>完整輪次</span>
+            <strong id="total-rounds">2 輪</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="results-section retirement-rounds-section" aria-labelledby="rounds-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Income rounds</p>
+            <h2 id="rounds-title">每輪本金與派息</h2>
+            <p>舊輪本金持續派息；供款期間的派息會全數加入下一輪。</p>
+          </div>
+          <span class="section-pill" id="rounds-pill">2 輪</span>
+        </div>
+
+        <div class="retirement-round-visuals" id="retirement-round-visuals"></div>
+
+        <div class="table-shell">
+          <table class="retirement-table">
+            <caption>退休派息輪次明細</caption>
+            <thead>
+              <tr>
+                <th scope="col">輪次</th>
+                <th scope="col">累積年份</th>
+                <th scope="col">個人供款</th>
+                <th scope="col">派息再投入</th>
+                <th scope="col">該輪本金</th>
+                <th scope="col">開始派息</th>
+                <th scope="col">每年派息</th>
+              </tr>
+            </thead>
+            <tbody id="retirement-rounds-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section
+        class="formula-note retirement-assumptions"
+        id="retirement-assumptions"
+        aria-labelledby="retirement-assumptions-title"
+      >
+        <div>
+          <p class="eyebrow">Assumptions</p>
+          <h2 id="retirement-assumptions-title">計算假設</h2>
+        </div>
+        <div class="assumption-grid">
+          <p>
+            每輪年數等於首次派息年份減一。每輪本金由該輪個人供款及所有舊輪派息再投入組成；
+            每輪完成後，按固定年派息率開始派息。
+          </p>
+          <p>
+            本金不另計增值，派息不扣減本金。供款年期只接受完整輪次；本工具只作教育及估算用途，
+            並非投資建議或任何產品推介。
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script src="calculation.js"></script>
+    <script src="retirement.js"></script>
+  </body>
+</html>
