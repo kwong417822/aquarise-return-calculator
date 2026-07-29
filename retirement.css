@@ -1,0 +1,400 @@
+.top-nav a[aria-current="page"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+.retirement-form-grid[hidden],
+.retirement-required-result[hidden],
+.retirement-results[hidden] {
+  display: none !important;
+}
+
+.retirement-shell {
+  display: grid;
+  gap: 18px;
+}
+
+.retirement-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(340px, 0.92fr);
+  overflow: hidden;
+  border: 1px solid #263a44;
+  border-radius: 8px;
+  background: #13232d;
+  box-shadow: var(--shadow);
+  color: #fff;
+}
+
+.retirement-intro {
+  display: grid;
+  min-height: 430px;
+  align-content: center;
+  padding: clamp(28px, 5vw, 58px);
+  background:
+    linear-gradient(rgb(255 255 255 / 4%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 4%) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.retirement-intro .eyebrow {
+  color: #8fd7cb;
+}
+
+.retirement-intro h1 {
+  max-width: 660px;
+  font-size: clamp(38px, 4.4vw, 58px);
+}
+
+.retirement-intro > p:not(.eyebrow) {
+  max-width: 680px;
+  margin: 20px 0 0;
+  color: #d4dedb;
+  font-size: 18px;
+}
+
+.retirement-flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 30px;
+}
+
+.retirement-flow span {
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 6px;
+  background: rgb(255 255 255 / 7%);
+  padding: 8px 10px;
+  color: #e7f0ee;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.retirement-form {
+  align-self: center;
+  margin: 24px;
+  border-radius: 8px;
+  background: #fff;
+  padding: 24px;
+  color: var(--ink);
+}
+
+.retirement-form-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.retirement-form-heading .panel-kicker {
+  margin: 0;
+}
+
+.retirement-form-heading .reset-button {
+  width: auto;
+  margin: 0;
+}
+
+.retirement-mode-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #eef2ef;
+  padding: 4px;
+}
+
+.retirement-mode-switch button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  padding: 8px;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.retirement-mode-switch button[aria-selected="true"] {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 3px 10px rgb(23 32 29 / 9%);
+}
+
+.retirement-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.retirement-form-grid label {
+  display: grid;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.retirement-input-wrap {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  min-height: 54px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #f8faf9;
+  padding: 0 14px;
+}
+
+.retirement-input-suffix {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.retirement-input-wrap:focus-within {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgb(35 121 106 / 12%);
+}
+
+.retirement-input-wrap b {
+  color: var(--muted);
+}
+
+.retirement-input-wrap input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  padding: 10px;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.retirement-cycle-note {
+  min-height: 22px;
+  margin: 15px 0 0;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.retirement-form .form-error {
+  min-height: 22px;
+  margin: 4px 0 0;
+}
+
+.retirement-results {
+  display: grid;
+  gap: 14px;
+}
+
+.retirement-required-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  border: 1px solid #d3bd76;
+  border-radius: 8px;
+  background: #fff8e5;
+  padding: clamp(22px, 4vw, 34px);
+  box-shadow: var(--shadow-soft);
+}
+
+.retirement-required-result p,
+.retirement-required-result span {
+  margin: 0;
+  color: #76590e;
+  font-weight: 800;
+}
+
+.retirement-required-result strong {
+  display: block;
+  margin-top: 5px;
+  color: #17201d;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.1;
+}
+
+.retirement-required-result > span {
+  max-width: 440px;
+  text-align: right;
+}
+
+.retirement-primary-result {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: hidden;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+}
+
+.retirement-primary-result > div {
+  padding: clamp(24px, 4vw, 38px);
+}
+
+.retirement-primary-result > div:first-child {
+  background: #23796a;
+  color: #fff;
+}
+
+.retirement-primary-result > div:last-child {
+  background: #edf3ff;
+  color: #193b77;
+}
+
+.retirement-primary-result p,
+.retirement-primary-result span {
+  margin: 0;
+  opacity: 0.82;
+  font-weight: 800;
+}
+
+.retirement-primary-result strong {
+  display: block;
+  margin: 8px 0;
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.1;
+}
+
+.retirement-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.retirement-summary-grid article {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  padding: 20px;
+  box-shadow: var(--shadow-soft);
+}
+
+.retirement-summary-grid span {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.retirement-summary-grid strong {
+  overflow-wrap: anywhere;
+  font-size: 22px;
+}
+
+.retirement-rounds-section {
+  margin: 0;
+}
+
+.retirement-round-visuals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.retirement-round-card {
+  display: grid;
+  gap: 10px;
+  border: 1px solid #cbdad4;
+  border-radius: 8px;
+  background: #f4f9f7;
+  padding: 18px;
+}
+
+.retirement-round-card > span {
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.retirement-round-card > strong {
+  font-size: 24px;
+}
+
+.retirement-round-card > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid #d6e2dd;
+  padding-top: 10px;
+}
+
+.retirement-round-card small {
+  color: var(--muted);
+}
+
+.retirement-table {
+  min-width: 900px;
+}
+
+.retirement-payout-cell {
+  color: var(--green);
+  font-weight: 900;
+}
+
+.retirement-assumptions {
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .retirement-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .retirement-intro {
+    min-height: 340px;
+  }
+
+  .retirement-form {
+    margin: 0 18px 18px;
+  }
+
+  .retirement-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .retirement-intro {
+    padding: 28px 22px;
+  }
+
+  .retirement-intro h1 {
+    font-size: 38px;
+  }
+
+  .retirement-form {
+    margin: 0 12px 12px;
+    padding: 18px;
+  }
+
+  .retirement-form-grid,
+  .retirement-primary-result,
+  .retirement-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .retirement-mode-switch {
+    grid-template-columns: 1fr;
+  }
+
+  .retirement-required-result {
+    display: grid;
+  }
+
+  .retirement-required-result > span {
+    text-align: left;
+  }
+
+  .retirement-primary-result strong {
+    font-size: 31px;
+  }
+}
